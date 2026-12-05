@@ -76,7 +76,8 @@ EOF
 pnpm exec playwright test verify.live.ts --browser chromium
 ```
 
-Scope the config or run from the evidence dir - running `playwright test` from the repo root also collects the repo's vitest files. Name the spec `verify.live.ts` rather than `verify.spec.ts` so the repo's vitest run does not collect evidence specs, and pass `--lockfile-dir .` to `pnpm add` so the evidence install does not dirty the repo root lockfile.
+Scope the config or run from the evidence dir - running `playwright test` from the repo root also collects the repo's vitest files.
+Name the spec `verify.live.ts` rather than `verify.spec.ts` so the repo's vitest run does not collect evidence specs, and pass `--lockfile-dir .` to `pnpm add` so the evidence install does not dirty the repo root lockfile.
 
 ## Evidence
 
