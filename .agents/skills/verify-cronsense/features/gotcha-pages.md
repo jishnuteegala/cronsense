@@ -1,10 +1,10 @@
 # Gotcha pages
 
-Six static, JavaScript-free deep-dive pages (one per documented GitHub Actions cron caveat), a `/gotchas/` index, and a `text/markdown` variant per page for agents.
+Six static, JavaScript-free deep-dive pages (one per GitHub Actions cron caveat, whether verified against the docs or confirmed empirically), a `/gotchas/` index, and a `text/markdown` variant per page for agents.
 
 ## Sub-features
 
-- `gotcha-index` lists all six caveats at `/gotchas/` with title plus quote snippet where the quote differs from the title.
+- `gotcha-index` lists all six caveats at `/gotchas/` with title plus quote snippet where the quote differs from the title after ignoring one trailing period.
 - `gotcha-page` renders each caveat at `/gotchas/<slug>/` with the docs quote, why it matters, source files, primary source link, and verified-on date.
 - `gotcha-md` serves the same content as `text/markdown` at `/gotchas/<slug>.md`.
 - `gotcha-nojs` every route renders fully with JavaScript disabled (static HTML).
@@ -13,7 +13,8 @@ Six static, JavaScript-free deep-dive pages (one per documented GitHub Actions c
 ## How to get to it (user POV)
 
 - Follow the `details` link on the contextual note in the app (leads to `/gotchas/inactivity-pause/`); the note only renders once the input is non-empty.
-- Open `/gotchas/` or a `/gotchas/<slug>/` URL directly.
+- Follow the always-visible `gotchas` header link in the app.
+- Open `/gotchas/` or a `/gotchas/<slug>/` URL directly; the no-JavaScript root page and `/llms.txt` also link this surface.
 - Request `/gotchas/<slug>.md` (agent-facing variant).
 
 ## Driving it with playwright/curl

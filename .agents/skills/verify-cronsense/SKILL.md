@@ -66,12 +66,18 @@ In the evidence dir:
 
 ```bash
 printf '{"name":"verify-run","private":true,"type":"module"}' > package.json
-pnpm add -D @playwright/test@1.64.0
+pnpm add -D --lockfile-dir . @playwright/test@1.64.0
 pnpm exec playwright install chromium  # no-op if the browser cache is warm
-pnpm exec playwright test verify.spec.ts --browser chromium
+cat > playwright.config.ts <<'EOF'
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({ testMatch: /.*\.live\.ts/ });
+EOF
+pnpm exec playwright test verify.live.ts --browser chromium
 ```
 
 Scope the config or run from the evidence dir - running `playwright test` from the repo root also collects the repo's vitest files.
+Name the spec `verify.live.ts` rather than `verify.spec.ts` so the repo's vitest run does not collect evidence specs, and pass `--lockfile-dir .` to `pnpm add` so the evidence install does not dirty the repo root lockfile.
 
 ## Evidence
 
