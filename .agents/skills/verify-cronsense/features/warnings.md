@@ -31,8 +31,8 @@ Preconditions:
 - **Provisional note.** Load `/#*/15%209-17%20*%20*%20MON-FRI` and open the `2 notes` disclosure (`details.notes summary`) first - it renders collapsed.
   A `provisional`-labeled `<li>` states the name-token range interpretation is unconfirmed, alongside the timezone note.
 - **Contextual note.** On any non-empty input, the 60-day inactivity note sits under the input with quote, `verified 2026-07-24`, and a `details` link to `/gotchas/inactivity-pause/`.
-- **Details link.** `curl -sf http://localhost:<PORT>/gotchas/inactivity-pause/` returns 200.
-  Confirm the rendered link resolves, not just that it renders.
+- **Details link.** `curl -sf http://localhost:<PORT>/gotchas/inactivity-pause/` returns 200 and the body contains `<h2>What GitHub documents</h2>`.
+  Confirm the rendered link resolves to the generated page, not just the SPA fallback shell, and not just that it renders.
 - **Proof.** Screenshot a warning state to `artifact/verify/<run>/warnings.png`.
 
 ## Gotchas
