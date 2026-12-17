@@ -13,7 +13,9 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "check:privacy": "node scripts/check-privacy.mjs",
-    "check": "pnpm run lint && pnpm run format && pnpm run typecheck && pnpm run test"
+    "check:formal-verify-coverage": "node scripts/formal-verify-coverage.mjs",
+    "update:formal-verify-coverage": "node scripts/formal-verify-coverage.mjs --write",
+    "check": "pnpm run lint && pnpm run format && pnpm run typecheck && pnpm run test && pnpm run check:formal-verify-coverage"
   },
   "dependencies": {
     "react": "^19.2.8",

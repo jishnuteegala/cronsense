@@ -29,7 +29,9 @@ Uses the repo's vitest (required - the src imports are extensionless, so plain `
 | `src/cron/firings.ts` | `firesMoreOftenThanEveryFiveMinutes`                  | consistency with `minimumIntervalMinutes`                                                                                 |
 | `src/cron/parse.ts`   | `dayCombination`, `isRestricted`, `hasWildcardOrigin` | via the day-semantics cases above                                                                                         |
 
-**Sync commit:** `ca35e3e` (committed 2026-11-14; verified in sync on 2026-11-21). Move this forward only after re-running the check and confirming the oracle describes the code at the new commit.
+**Coverage fingerprint:** `coverage.json` pins the byte content of `src/cron/firings.ts` and `src/cron/parse.ts`.
+`pnpm run check:formal-verify-coverage` fails when either file changes without the fingerprint being refreshed.
+The fingerprint is not a substitute for the oracle: after an intended change, update the corpus or spec when semantics changed, then refresh the fingerprint with `pnpm run update:formal-verify-coverage`, which reruns the oracle first and writes only when it passes.
 
 Not covered, on purpose: `parseCron` syntax edge cases (the corpus only exercises it as the input front door), `analyze.ts`/`warnings.ts`/`translate.ts`, and all rendering. DST does not exist in this domain - GitHub Actions cron is UTC-only.
 
@@ -39,4 +41,4 @@ Failures print `expr @from: got [...] want [...]` - ISO timestamps line up 1:1. 
 
 ## Updating the verification
 
-When a change is intended (new field syntax, different day semantics, a new helper - evidence in the change: tests, commit message, docs), update all of: the corpus lists, `fieldMatches`/`dayMatchesSpec`, and the oracle bounds. Then break the code the way the property guards against (the `||`→`&&` flip in `dayMatches` is the canonical break) and confirm a failure appears before restoring. Record the new sync commit above.
+When a change is intended (new field syntax, different day semantics, a new helper - evidence in the change: tests, commit message, docs), update all of: the corpus lists, `fieldMatches`/`dayMatchesSpec`, and the oracle bounds. Then break the code the way the property guards against (the `||`→`&&` flip in `dayMatches` is the canonical break) and confirm a failure appears before restoring. Refresh `coverage.json` with `pnpm run update:formal-verify-coverage` in the same change; the command reruns the oracle first and writes only when it passes.
