@@ -40,7 +40,7 @@ Preconditions:
 
 - The app seeds `*/15 9-17 * * MON-FRI` when the hash is empty, so bare `/` is already a populated state - do not screenshot `/` as proof of an empty state.
 - The relative time (`in N minutes`) re-renders on a live minute tick; assert its presence, not its exact text.
-- Every `@`-shortcut (`@hourly`, `@daily`, ...) is rejected - GitHub Actions does not document them.
+- Every `@`-shortcut (`@hourly`, `@daily`, ...) is rejected - GitHub Actions documents them as unsupported.
   `@hourly` alone carries the empirical confirmation stamp; the rest are static rejections.
 - At 390px the firing table's minimum content width (~406px) exceeds the viewport, so the page scrolls horizontally - observed 2026-10-24 and reported as a product gap.
   Assert rows render, not `no horizontal overflow`, until the table gets a scroll container or wraps.
